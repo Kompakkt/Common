@@ -545,6 +545,7 @@ export const IInstitutionSchema = t.Composite(
       roles: t.Record(t.String(), t.Array(t.String())),
       notes: t.Record(t.String(), t.String()),
       addresses: t.Record(t.String(), t.Union([IAddressSchema, IDocumentSchema])),
+      profile: t.Optional(t.Nullable(ProfileReferenceSchema)),
     }),
   ],
   {
@@ -575,6 +576,7 @@ export const IPersonSchema = t.Composite(
       roles: t.Record(t.String(), t.Array(t.String())),
       institutions: t.Record(t.String(), t.Array(t.Union([IInstitutionSchema, IDocumentSchema]))),
       contact_references: t.Record(t.String(), t.Union([IContactSchema, IDocumentSchema])),
+      profile: t.Optional(t.Nullable(ProfileReferenceSchema)),
     }),
   ],
   {
