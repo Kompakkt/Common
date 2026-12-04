@@ -6,10 +6,13 @@ import { t, type UnwrapSchema } from 'elysia';
 export const UserRankEnumSchema = t.UnionEnum(['uploader', 'admin'], {
   description: 'Defines the rank of a user, which can be either "uploader" or "admin".',
 });
-export const UserFlagEnumSchema = t.UnionEnum(['canModifyNews', 'testingCanManageOrganizations'], {
-  description:
-    'Defines permission flags for a user. Currently supports "canModifyNews" for managing news items and "testingCanManageOrganizations" for testing organizational profiles.',
-});
+export const UserFlagEnumSchema = t.UnionEnum(
+  ['canModifyNews', 'testingCanManageOrganizations', 'needsOnboarding'],
+  {
+    description:
+      'Defines permission flags for a user. "canModifyNews" allows managing news items and "testingCanManageOrganizations" allows testing organizational profiles. "needsOnboarding" marks an account created through an external authentication provider whose required profile data (e.g. prename and surname) was not supplied by the identity provider; such accounts must complete onboarding before normal use.',
+  },
+);
 export const CollectionEnumSchema = t.UnionEnum(
   [
     'address',
